@@ -1,0 +1,331 @@
+/* ============================================================
+   Services Page Styles
+   ============================================================ */
+.services-hero {
+  position: relative;
+  background: var(--hero-gradient);
+  padding: 8rem 0 4rem;
+  overflow: hidden;
+}
+
+.services-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.services-hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.services-hero__content h1 {
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.services-hero__content p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.15rem;
+}
+
+/* Capability Cards */
+.capability-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.capability-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--orange-gradient);
+  transform: scaleX(0);
+  transition: transform var(--transition-base);
+  transform-origin: left;
+}
+
+.capability-card:hover::after {
+  transform: scaleX(1);
+}
+
+.capability-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+.capability-card__icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.capability-card__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+  flex: 1;
+}
+
+.capability-card__hint {
+  font-size: 0.8rem;
+  color: var(--accent-orange);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.capability-card:hover .capability-card__hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Capability Modal extras */
+.capability-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 2rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.capability-modal__icon {
+  font-size: 2.5rem;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-light);
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+}
+
+.capability-modal__title {
+  font-size: 1.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.capability-modal__close {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--neutral-gray);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.capability-modal__close:hover {
+  background: var(--surface-light);
+  color: var(--ink);
+}
+
+.capability-modal__body {
+  padding: 2rem;
+}
+
+.capability-modal__body p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--neutral-gray);
+}
+
+.capability-modal__gallery {
+  margin-top: 1.5rem;
+}
+
+.capability-modal__main-image {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-light);
+  aspect-ratio: 16 / 10;
+}
+
+.capability-modal__main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.capability-modal__thumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.capability-modal__thumb {
+  flex-shrink: 0;
+  width: 64px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: all var(--transition-fast);
+  padding: 0;
+  background: none;
+}
+
+.capability-modal__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.capability-modal__thumb:hover {
+  opacity: 0.8;
+}
+
+.capability-modal__thumb--active {
+  border-color: var(--primary-blue);
+  opacity: 1;
+}
+
+.capability-modal__footer {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Equipment banner on services page */
+.equipment-banner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.equipment-banner__item {
+  text-align: center;
+}
+
+.equipment-banner__value {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.equipment-banner__value span {
+  color: var(--accent-orange);
+}
+
+.equipment-banner__label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+/* =====================================================
+   RESPONSIVE — Services Page
+   ===================================================== */
+
+/* --- Tablet (≤ 1024px) --- */
+@media (max-width: 1024px) {
+  .capability-card {
+    padding: 1.5rem;
+  }
+
+  .equipment-banner {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* --- Mobile (≤ 768px) --- */
+@media (max-width: 768px) {
+  .capability-card {
+    padding: 1.25rem;
+  }
+
+  .equipment-banner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .equipment-banner__value {
+    font-size: 2rem;
+  }
+
+  .capability-modal__header {
+    padding: 1.25rem 1.25rem 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .capability-modal__body {
+    padding: 1.25rem;
+  }
+
+  .capability-modal__footer {
+    padding: 1rem 1.25rem;
+  }
+
+  .modal-content {
+    max-height: 92vh;
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-backdrop {
+    padding: 1rem;
+    align-items: flex-end;
+  }
+}
+
+/* --- Small Mobile (≤ 480px) --- */
+@media (max-width: 480px) {
+  .capability-card {
+    padding: 1rem;
+  }
+
+  .capability-card__title {
+    font-size: 0.95rem;
+  }
+
+  .equipment-banner__value {
+    font-size: 1.75rem;
+  }
+
+  .equipment-banner__label {
+    font-size: 0.85rem;
+  }
+}

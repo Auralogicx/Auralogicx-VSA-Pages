@@ -1,0 +1,182 @@
+/* ============================================================
+   Clients Page Styles
+   ============================================================ */
+.clients-hero {
+  position: relative;
+  background: var(--hero-gradient);
+  padding: 8rem 0 4rem;
+  overflow: hidden;
+}
+
+.clients-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.clients-hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.clients-hero__content h1 {
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.clients-hero__content p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.15rem;
+}
+
+/* Filter tabs */
+.clients-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.clients-filter-btn {
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border-color);
+  background: var(--white);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--neutral-gray);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.clients-filter-btn:hover {
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
+}
+
+.clients-filter-btn--active {
+  background: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: var(--white);
+}
+
+/* Client grid card */
+.client-grid-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.client-grid-card:hover {
+  border-color: var(--primary-blue);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.client-grid-card__logo-area {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  color: var(--neutral-gray);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.client-grid-card__logo-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.client-grid-card__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.client-grid-card__sector {
+  font-size: 0.8rem;
+  color: var(--neutral-gray-light);
+  background: var(--surface-light);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+/* =====================================================
+   RESPONSIVE — Clients Page
+   ===================================================== */
+
+/* --- Tablet (≤ 1024px) --- */
+@media (max-width: 1024px) {
+  .client-grid-card__logo-area {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* --- Mobile (≤ 768px) --- */
+@media (max-width: 768px) {
+  .clients-hero {
+    padding: 6rem 0 3rem;
+  }
+
+  .clients-filters {
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+  }
+
+  .clients-filter-btn {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .client-grid-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .client-grid-card__logo-area {
+    width: 80px;
+    height: 80px;
+    font-size: 1.25rem;
+  }
+
+  .client-grid-card__name {
+    font-size: 0.9rem;
+  }
+}
+
+/* --- Small Mobile (≤ 480px) --- */
+@media (max-width: 480px) {
+  .clients-filters {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.5rem;
+  }
+
+  .clients-filter-btn {
+    flex-shrink: 0;
+  }
+}

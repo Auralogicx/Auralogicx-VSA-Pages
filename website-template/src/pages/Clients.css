@@ -1,0 +1,94 @@
+/* ==============================================================================
+   Clients Page Styles
+   ============================================================================== */
+
+.clients-header {
+  padding-top: clamp(8rem, 14vw, 11rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  background: radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.06) 0%, transparent 60%);
+}
+
+.clients-header__title {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+  line-height: 1.15;
+}
+
+.clients-header__subtitle {
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  color: var(--text-muted);
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.clients-search-box {
+  max-width: 480px;
+  margin: 0 auto 1.5rem;
+}
+
+.clients-search-input {
+  border-radius: var(--radius-pill);
+  padding: 0.85rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.clients-filter-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Client Card */
+.client-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.client-card__avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-light);
+  color: var(--primary-color);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.client-card__logo {
+  height: 48px;
+  max-width: 140px;
+  object-fit: contain;
+  margin-bottom: 1.25rem;
+}
+
+.client-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+.client-card__sector {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.clients-empty {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}

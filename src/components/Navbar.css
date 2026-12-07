@@ -1,0 +1,212 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  transition: all var(--transition-base);
+  padding: 0.75rem 0;
+}
+
+.navbar--transparent {
+  background: transparent;
+}
+
+.navbar--solid {
+  background: rgba(255, 255, 255, 0.95);
+  /* Safari requires -webkit- prefix */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  /* Use safe-area insets so content clears iPhone notch/Dynamic Island */
+  padding: 0 max(var(--container-padding), env(safe-area-inset-right))
+         0 max(var(--container-padding), env(safe-area-inset-left));
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 910;
+}
+
+.navbar__logo img {
+  height: 42px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navbar__link {
+  position: relative;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--ink);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.navbar--transparent .navbar__link {
+  color: var(--white);
+}
+
+.navbar__link:hover {
+  color: var(--accent-orange);
+}
+
+.navbar__link--active {
+  color: var(--accent-orange) !important;
+}
+
+.navbar__link--active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 1rem;
+  right: 1rem;
+  height: 2px;
+  background: var(--accent-orange);
+  border-radius: var(--radius-full);
+}
+
+.navbar__cta {
+  margin-left: 0.75rem;
+}
+
+.navbar--transparent .navbar__cta .btn--primary {
+  background: var(--accent-orange);
+}
+
+/* Hamburger */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 910;
+  padding: 4px;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: all var(--transition-base);
+}
+
+.navbar--transparent .navbar__hamburger span {
+  background: var(--white);
+}
+
+.navbar__hamburger--open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.navbar__hamburger--open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__hamburger--open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile menu — fixed full-screen overlay, slides in from right */
+.navbar__mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  z-index: 9999;
+  padding: 2rem;
+  padding-top: max(5rem, env(safe-area-inset-top));
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.navbar__mobile-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--ink);
+  background: var(--surface-light);
+  border: none;
+  cursor: pointer;
+  z-index: 10000;
+  touch-action: manipulation;
+  transition: background var(--transition-fast);
+}
+
+.navbar__mobile-close:hover {
+  background: var(--border-color);
+}
+
+.navbar__mobile-link {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--ink);
+  padding: 0.75rem 2rem;
+  transition: color var(--transition-fast);
+}
+
+.navbar__mobile-link:hover,
+.navbar__mobile-link--active {
+  color: var(--accent-orange);
+}
+
+@media (max-width: 768px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__cta-desktop {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  .navbar__logo img {
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__logo img {
+    height: 32px;
+  }
+
+  .navbar__hamburger {
+    padding: 6px;
+  }
+}

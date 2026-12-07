@@ -1,0 +1,446 @@
+/* ============================================================
+   Home Page Styles
+   ============================================================ */
+
+/* --- Pillar Cards --- */
+.pillar-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.pillar-card__icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-lg);
+  background: var(--card-gradient);
+  margin: 0 auto 1.25rem;
+  flex-shrink: 0;
+}
+
+.pillar-card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  color: var(--ink);
+}
+
+.pillar-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  flex: 1;
+}
+
+/* --- Service Cards --- */
+.service-card {
+  position: relative;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.service-card__icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 104, 173, 0.06);
+}
+
+.service-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.service-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.service-card__arrow {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 1.25rem;
+  color: var(--accent-orange);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all var(--transition-base);
+}
+
+.service-card:hover .service-card__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* --- Sectors --- */
+.sector-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-base);
+}
+
+.sector-item__icon {
+  font-size: 1.75rem;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-light);
+  border-radius: var(--radius-md);
+}
+
+.sector-item__name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* --- Testimonial Carousel --- */
+.testimonial-carousel {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2rem;
+}
+
+.testimonial-carousel__quote-mark {
+  font-family: Georgia, serif;
+  font-size: 6rem;
+  line-height: 0.8;
+  color: var(--accent-orange);
+  opacity: 0.15;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.testimonial-carousel__text {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--ink);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-carousel__author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.testimonial-carousel__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--hero-gradient);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.testimonial-carousel__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  text-align: left;
+}
+
+.testimonial-carousel__role {
+  font-size: 0.85rem;
+  color: var(--neutral-gray);
+  text-align: left;
+}
+
+.testimonial-carousel__stars {
+  color: var(--accent-orange);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.testimonial-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.testimonial-carousel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border-color);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.testimonial-carousel__dot--active {
+  background: var(--accent-orange);
+  transform: scale(1.2);
+}
+
+/* --- Client Strip --- */
+.client-strip {
+  padding: 1.5rem 0;
+}
+
+.client-strip__item {
+  flex-shrink: 0;
+}
+
+.client-strip__logo {
+  height: 60px;
+  width: auto;
+  opacity: 0.5;
+  filter: grayscale(100%);
+  transition: all var(--transition-base);
+}
+
+.client-strip__logo:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+.client-strip__text-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: var(--surface-light);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  min-width: 160px;
+  transition: all var(--transition-base);
+}
+
+.client-strip__text-logo:hover {
+  border-color: var(--primary-blue);
+  background: rgba(0, 104, 173, 0.04);
+}
+
+.client-strip__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.client-strip__sector {
+  font-size: 0.75rem;
+  color: var(--neutral-gray-light);
+}
+
+/* --- CTA Banner --- */
+.cta-banner {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: 4rem 3rem;
+  background: var(--hero-gradient);
+  text-align: center;
+  overflow: hidden;
+}
+
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.cta-banner__bolt {
+  position: absolute;
+  font-size: 8rem;
+  opacity: 0.06;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cta-banner h2 {
+  color: var(--white);
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.cta-banner p {
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  position: relative;
+}
+
+.cta-banner .btn {
+  position: relative;
+}
+
+/* --- Services Teaser (Home page preview) --- */
+.services-teaser__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--primary-blue);
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+}
+
+.services-teaser__link:hover {
+  color: var(--accent-orange);
+  gap: 0.75rem;
+}
+
+/* =====================================================
+   RESPONSIVE — Home Page
+   ===================================================== */
+
+/* --- Tablet (768px – 1024px) --- */
+@media (max-width: 1024px) {
+  .pillar-card {
+    padding: 2rem 1.25rem;
+  }
+
+  .cta-banner {
+    padding: 3rem 2rem;
+  }
+
+  .testimonial-carousel {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* --- Mobile (≤ 768px) --- */
+@media (max-width: 768px) {
+  .pillar-card {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .pillar-card__icon {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+  }
+
+  /* Force pillar grid to single column — content is too wide for 2-col mobile */
+  #about-teaser .grid-4,
+  #about-pillars .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    padding: 1.5rem;
+  }
+
+  .cta-banner {
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .cta-banner__bolt {
+    display: none;
+  }
+
+  .cta-banner p {
+    font-size: 1rem;
+  }
+
+  .testimonial-carousel {
+    padding: 1.5rem 1rem;
+    max-width: 100%;
+  }
+
+  .testimonial-carousel__text {
+    font-size: 1rem;
+  }
+
+  .testimonial-carousel__quote-mark {
+    font-size: 4rem;
+  }
+
+  .sector-item {
+    padding: 0.875rem 1rem;
+  }
+
+  .sector-item__icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+  }
+
+  .sector-item__name {
+    font-size: 0.88rem;
+  }
+
+  .client-strip__text-logo {
+    min-width: 130px;
+    padding: 0.6rem 1rem;
+  }
+}
+
+/* --- Small Mobile (≤ 480px) --- */
+@media (max-width: 480px) {
+  .pillar-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .cta-banner {
+    padding: 2rem 1.25rem;
+  }
+
+  .cta-banner h2 {
+    font-size: 1.5rem;
+  }
+
+  .testimonial-carousel__author {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .testimonial-carousel__name,
+  .testimonial-carousel__role {
+    text-align: center;
+  }
+}
